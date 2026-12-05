@@ -67,7 +67,7 @@ export default nextConfig;
 | Name | Required | Use |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | yes | `https://bushwicktattoovirginia.com` (canonical, sitemap, OG) |
-| `NEXT_PUBLIC_BOOKING_EMBED_URL` | yes | Keep The Fees embed URL (Jet copies it from the Keep The Fees dashboard) |
+| `NEXT_PUBLIC_BOOKING_EMBED_URL` | yes | Keep The Fees booking link. Default: `https://app.keepthefees.com/s/3KCNNX` (Jet's own Keep The Fees link). Also hard-code it as the fallback: `process.env.NEXT_PUBLIC_BOOKING_EMBED_URL ?? "https://app.keepthefees.com/s/3KCNNX"`. Before launch, open /book and confirm the form shows Bushwick Tattoo. |
 | `NEXT_PUBLIC_DEPOSIT_URL` | no | Optional deposit link; shows a "Pay deposit" outline button on /book only if set |
 | `RESEND_API_KEY`, `BOOKING_TO_EMAIL` | no | Only for the fallback form |
 | `GOOGLE_PLACES_API_KEY`, `GOOGLE_PLACE_ID` | no | Only for live reviews (home/05-reviews.md) |

@@ -181,7 +181,7 @@ Title: "Tattoo Portfolio & Gallery | American Traditional Tattoos in Norfolk, VA
 
 Title: "Book a Tattoo in Norfolk, VA | Bushwick Tattoo".
 - H1 "REQUEST YOUR APPOINTMENT", sub-copy "Fill out the form below and we'll get back to you to confirm your session."
-- **Booking form**: the current form is an embedded iframe from **Keep The Fees** (a booking/deposit service, not GoHighLevel). Keep it: render the Keep The Fees embed in a rounded white card (max-w-2xl on desktop, full width with 16px margins on mobile, auto height). Put the embed URL in `NEXT_PUBLIC_BOOKING_EMBED_URL` (Jet will paste it from his Keep The Fees dashboard). For reference, the embed looks like this:
+- **Booking form**: the current form is an embedded iframe from **Keep The Fees** (a booking/deposit service, not GoHighLevel). Keep it: render the Keep The Fees embed in a rounded white card (max-w-2xl on desktop, full width with 16px margins on mobile, auto height). Booking URL: `https://app.keepthefees.com/s/3KCNNX`. Use it as the default for `NEXT_PUBLIC_BOOKING_EMBED_URL` (`process.env.NEXT_PUBLIC_BOOKING_EMBED_URL ?? "https://app.keepthefees.com/s/3KCNNX"`), and confirm on /book that the form shows Bushwick Tattoo. For reference, the embed looks like this:
   - Card header: business logo, "Request an Appointment", "Bushwick Tattoo".
   - Stepper: (1) Your Info, (2) Questions.
   - Step 1 "Tell us about yourself / Fields marked with * are required": First Name*, Last Name*, Email*, Phone* (placeholders "First name", "Last name", "your@email.com", "(555) 555-5555"), SMS consent text, an optional "Text me occasional offers & promotions" checkbox, "Powered by Keep The Fees", **Continue** button.

@@ -17,6 +17,7 @@ export const site = {
     instagram: "https://instagram.com/bushwicktattoo",
     facebook: "https://www.facebook.com/electricgorillatattoo/", // TODO(jet): real Bushwick page
   },
+  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_EMBED_URL ?? "https://app.keepthefees.com/s/3KCNNX", // Keep The Fees
   announcement: ["Now booking in Norfolk, VA", "Walk-ins welcome · Tap to book."],
   nav: [
     { label: "Home", href: "/" }, { label: "Artists", href: "/artists" },

@@ -29,7 +29,11 @@ Transformation captures show the slider's BEFORE/AFTER pills and a sliver of the
 
 ## Still needed (not on the site as files)
 - `public/aftercare.pdf` (the live "Download Aftercare PDF" button has no file).
-- Clean originals for hero, CTA background and the six transformation photos (GoHighLevel Media Library).
+- Clean originals for hero (`home/hero-machines-rose.*`), CTA background (`home/cta-shop-bg.*`) and the six transformation photos. The live site only exposes them with text or slider pills on top, so export them from GoHighLevel's Media Library (Sites > Media) before cancelling, drop them into `assets/photos/home/`, and re-run `setup-images.sh`.
+
+## Links
+- Booking (Keep The Fees): https://app.keepthefees.com/s/3KCNNX
+- All page routes, nav, footer, social and CTA targets: see `foundation/content-model.md` and `foundation/layout-shell.md`.
 
 ## Rules
 - Serve every image from `public/images/`. No `assets.cdn.filesafe.space` URLs at launch.

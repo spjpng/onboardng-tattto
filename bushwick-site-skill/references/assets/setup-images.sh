@@ -30,6 +30,11 @@ cp "$SRC/home/transformations/cover-ups-after.png"  "$DST/transformations/coveru
 cp "$SRC/home/hero-reference-with-text-overlay.png"   "$DST/reference/hero-reference.png"
 cp "$SRC/home/cta-background-reference-with-overlay.png" "$DST/reference/cta-reference.png"
 
+# Clean originals: copied automatically once Jet drops them into assets/photos/home/.
+for f in "$SRC"/home/hero-machines-rose.* "$SRC"/home/cta-shop-bg.*; do
+  [ -e "$f" ] && cp "$f" "$DST/home/"
+done
+
 cp "$SRC/artists/artist-bigdaddyjaz-portrait.png"     "$DST/artists/bigdaddyjaz.png"
 
 g() { cp "$SRC/gallery/gallery-$1.png" "$DST/gallery/$2-tattoo-norfolk-va.png"; }

@@ -10,11 +10,11 @@ Title: **"Book a Tattoo in Norfolk, VA | Bushwick Tattoo"**. Screenshots: `book-
 
 ## Booking form: `BookingEmbed.tsx`
 - The live form is an iframe from **Keep The Fees** (booking and deposit service; it is not part of GoHighLevel). Keep it.
-- Render `<iframe src={process.env.NEXT_PUBLIC_BOOKING_EMBED_URL} title="Request an appointment" />` inside a rounded white card: `max-w-2xl mx-auto` on desktop, full width with 16px margins on mobile. Reserve height (min-height ~900px) to avoid layout shift; if Keep The Fees provides an auto-resize script, use it.
+- Booking URL: `https://app.keepthefees.com/s/3KCNNX` (Jet's Keep The Fees link). Render `<iframe src={process.env.NEXT_PUBLIC_BOOKING_EMBED_URL ?? "https://app.keepthefees.com/s/3KCNNX"} title="Request an appointment" />` inside a rounded white card: `max-w-2xl mx-auto` on desktop, full width with 16px margins on mobile. Reserve height (min-height ~900px) to avoid layout shift; if Keep The Fees provides an auto-resize script, use it.
 - What the embed shows (for visual reference only; do not rebuild inside the iframe): card header with business logo, "Request an Appointment", "Bushwick Tattoo"; stepper (1) Your Info, (2) Questions; Step 1 "Tell us about yourself / Fields marked with * are required": First Name*, Last Name*, Email*, Phone* (placeholders "First name", "Last name", "your@email.com", "(555) 555-5555"), SMS consent text, an optional "Text me occasional offers & promotions" checkbox, "Powered by Keep The Fees", **Continue**.
 - If `NEXT_PUBLIC_DEPOSIT_URL` is set, show an outline **"Pay deposit"** button under the card. Otherwise nothing.
 
-## Fallback: `BookingForm.tsx` (only when `NEXT_PUBLIC_BOOKING_EMBED_URL` is empty)
+## Fallback: `BookingForm.tsx` (only if the Keep The Fees link stops working; off by default)
 - Same white card and 2-step look. Step 1: First Name*, Last Name*, Email*, Phone*. Step 2: placement, size (select: Small / Medium / Large / Sleeve or large piece), style, description (textarea), reference images (optional file input, up to 5), preferred artist (select from `artists`), preferred days.
 - Posts to `app/api/book/route.ts`: validates with zod, emails `BOOKING_TO_EMAIL` via Resend (`RESEND_API_KEY`), returns 200. On success show a sonner toast **"Request sent! We'll be in touch to confirm your session."** No payments.
 
