@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --bg: #121212;
+  --bg-alt: #171717;
+  --bg-header: #141414;
+  --fg: #f7f5f0;
+  --muted: #a3a3a3;
+  --nav: #d4d4d4;
+  --crimson: #970c1c;
+  --crimson-hover: #ac1124;
+  --crimson-text: #9f0c1d;
+  --gold: #e6af07;
+  --card-light: #f8f6f1;
+  --card-light-border: #e5e2da;
+  --tile: #d6d3cd;
+  --tile-mobile: #c4c2be;
+  --line: rgba(255, 255, 255, 0.08);
+  --credit: #f97316;
+  --glow: radial-gradient(ellipse at 50% 100%, rgba(151, 12, 28, 0.18), transparent 60%);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-bg-header: var(--bg-header);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-nav: var(--nav);
+  --color-crimson: var(--crimson);
+  --color-crimson-hover: var(--crimson-hover);
+  --color-crimson-text: var(--crimson-text);
+  --color-gold: var(--gold);
+  --color-card-light: var(--card-light);
+  --color-card-light-border: var(--card-light-border);
+  --color-tile: var(--tile);
+  --color-tile-mobile: var(--tile-mobile);
+  --color-line: var(--line);
+  --color-credit: var(--credit);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Crimson focus ring everywhere; never the browser blue. */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+.glow-bottom {
+  background-image: var(--glow);
+}
+
+/* Outline wordmark in the hero */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.35);
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 600ms ease-out,
+    transform 600ms ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero reveal on load: CSS only, so it paints without waiting for JavaScript */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.hero-in {
+  animation: hero-in 600ms ease-out both;
+}
+
+/* Announcement crossfade */
+.announce-msg {
+  transition: opacity 500ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .announce-msg {
+    transition: none;
+  }
+  .hero-in {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
