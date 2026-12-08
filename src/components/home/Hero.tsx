@@ -8,21 +8,18 @@ import { cn } from "@/lib/utils";
 export function Hero() {
   const h = home.hero;
   return (
-    <section className="relative isolate flex items-center overflow-hidden md:min-h-[85vh]">
+    <section className="relative isolate flex items-center overflow-hidden bg-[#121212] md:min-h-[85vh]">
       {h.image ? (
-        <Image src={h.image} alt={h.imageAlt} fill priority sizes="100vw" className="-z-20 object-cover" />
+        <Image src={h.image} alt={h.imageAlt} fill priority sizes="100vw" className="-z-20 object-cover opacity-60" />
       ) : (
-        // TODO(jet): placeholder until the clean hero art (hero-machines-rose) is added in site.ts.
         <div
           role="img"
           aria-label={h.imageAlt}
           className="absolute inset-0 -z-20 bg-[linear-gradient(180deg,#8a7558_0%,#5e4f3d_35%,#2a241e_70%,#121212_100%)]"
         />
       )}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,18,18,0)_0%,rgba(18,18,18,0.35)_45%,#121212_100%)] md:bg-[linear-gradient(90deg,rgba(18,18,18,0.45)_0%,rgba(18,18,18,0)_60%),linear-gradient(180deg,rgba(18,18,18,0)_0%,rgba(18,18,18,0.35)_45%,#121212_100%)]"
-      />
+      {/* Same fade as the original site: dark at the bottom, image showing through at the top. */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#121212] via-[#121212]/60 to-transparent" />
 
       <div className="hero-in w-full px-4 pb-16 pt-[136px] text-center md:max-w-[1000px] md:px-4 md:py-32 md:text-left xl:pl-[86px]">
         <span className="inline-block rounded-full bg-black/55 px-3.5 py-1.5 text-sm font-bold tracking-[0.1em] text-white">

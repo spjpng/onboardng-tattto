@@ -89,9 +89,7 @@ export const home = {
       "American traditional tattoos in Norfolk, VA. Bold lines, clean color, lasting impressions. We offer color ink, sleeve tattoos, cover-ups, reworkings, and traditional Asian tattoos. Walk-ins welcome. Serving Hampton Roads and the 757.",
   },
   hero: {
-    // TODO(jet): add the clean original hero art (crossed machines + rose on tan) from the
-    // GoHighLevel Media Library as public/images/home/hero-machines-rose.jpg and set it here.
-    image: null as string | null,
+    image: "/images/home/hero-machines-rose.jpg" as string | null,
     imageAlt: "Custom tattoo shop in Norfolk, VA - Bushwick Tattoo.",
     badge: "EST. JULY 2026 · NORFOLK, VA",
     h1: ["Norfolk's Best", "Tattoo Shop."],
@@ -105,7 +103,6 @@ export const home = {
   transformations: {
     title: "Transformations",
     sub: "Slide to see the transformation. We specialize in breathing new life into old tattoos, covering them completely, or creating custom masterpieces.",
-    // TODO(jet): these captures include the live slider's pills; swap in the clean originals.
     items: [
       { title: "Custom", before: "/images/transformations/custom-before.jpg", after: "/images/transformations/custom-after.jpg" },
       { title: "Reworks", before: "/images/transformations/reworks-before.jpg", after: "/images/transformations/reworks-after.jpg" },
@@ -113,8 +110,7 @@ export const home = {
     ],
   },
   cta: {
-    // TODO(jet): add the clean CTA background (public/images/home/cta-shop-bg.jpg) and set it here.
-    image: null as string | null,
+    image: "/images/home/cta-shop-bg.jpg" as string | null,
     imageAlt: "Bushwick Tattoo Shop Background in Norfolk VA",
     title: "Ready for your next piece?",
     text: "Looking for a 757 tattoo artist? Fill out our consultation form to get started. We'll match you with the perfect artist for your vision.",
@@ -124,10 +120,10 @@ export const home = {
     title: "Featured Work",
     sub: "Follow us on Instagram for daily updates from our Hampton Roads tattoo shop",
     images: [
-      { src: "/images/featured/1-hannya.jpg", alt: "Featured custom tattoo work 1 by Bushwick Tattoo artists in Norfolk VA", width: 306, height: 305 },
-      { src: "/images/featured/2-roses-names.jpg", alt: "Featured custom tattoo work 2 by Bushwick Tattoo artists in Norfolk VA", width: 305, height: 305 },
-      { src: "/images/featured/3-panther.jpg", alt: "Featured custom tattoo work 3 by Bushwick Tattoo artists in Norfolk VA", width: 305, height: 305 },
-      { src: "/images/featured/4-skull-cap.jpg", alt: "Featured custom tattoo work 4 by Bushwick Tattoo artists in Norfolk VA", width: 306, height: 305 },
+      { src: "/images/featured/1-hannya.jpg", alt: "Featured custom tattoo work 1 by Bushwick Tattoo artists in Norfolk VA", width: 732, height: 900 },
+      { src: "/images/featured/2-roses-names.jpg", alt: "Featured custom tattoo work 2 by Bushwick Tattoo artists in Norfolk VA", width: 739, height: 900 },
+      { src: "/images/featured/3-panther.jpg", alt: "Featured custom tattoo work 3 by Bushwick Tattoo artists in Norfolk VA", width: 887, height: 900 },
+      { src: "/images/featured/4-skull-cap.jpg", alt: "Featured custom tattoo work 4 by Bushwick Tattoo artists in Norfolk VA", width: 722, height: 900 },
     ],
     galleryButton: { label: "View Full Gallery", href: "/gallery" },
     instagramButton: { label: "Follow @bushwicktattoo", href: "https://instagram.com/bushwicktattoo" },
@@ -362,6 +358,8 @@ export const bookPage = {
   title: "Request Your Appointment",
   sub: "Fill out the form below and we'll get back to you to confirm your session.",
   iframeTitle: "Request an appointment",
+  // Keep The Fees form from the original site. NEXT_PUBLIC_BOOKING_EMBED_URL overrides it.
+  embedUrl: "https://app.keepthefees.com/form/request/b9509944-b6d7-4bbe-851d-752952e7383d",
   depositLabel: "Pay deposit",
   faqTitle: "Booking FAQ",
   faqSub: "Everything you need to know before your appointment",

@@ -14,8 +14,8 @@ export function MilitaryDiscount() {
         <Image
           src={m.image}
           alt={m.imageAlt}
-          width={377}
-          height={477}
+          width={640}
+          height={800}
           sizes="(min-width: 768px) 362px, 90vw"
           className="mx-auto h-auto w-full max-w-[362px] shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
         />

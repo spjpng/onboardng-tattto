@@ -48,7 +48,7 @@ export function BeforeAfter({ before, after, title }: { before: string; after: s
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
       data-no-drag
-      className="relative aspect-square w-full cursor-ew-resize select-none overflow-hidden rounded-xl bg-[#1a1a1a]"
+      className="group relative aspect-square w-full cursor-ew-resize select-none overflow-hidden rounded-xl bg-[#1a1a1a]"
       style={{ touchAction: "pan-y" }}
     >
       <Image
@@ -80,7 +80,7 @@ export function BeforeAfter({ before, after, title }: { before: string; after: s
         aria-valuenow={Math.round(x)}
         aria-orientation="horizontal"
         onKeyDown={onKeyDown}
-        className="absolute top-1/2 z-[4] flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-black shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
+        className="absolute top-1/2 z-[4] flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-black shadow-md transition-transform group-hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crimson"
         style={{ left: `${x}%` }}
       >
         <ChevronLeft className="-mr-0.5 size-4" strokeWidth={2.5} />
